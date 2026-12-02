@@ -25,39 +25,26 @@ function page(error = false) {
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex" />
-<title>Juan Rodo Fidalgo</title>
+<title>Password</title>
 <style>
   *{box-sizing:border-box}
   html,body{height:100%;margin:0}
-  body{display:grid;place-items:center;background:#2a2a2a;color:#fff;
-    font:14px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
-  .blob{position:fixed;border-radius:50%;filter:blur(70px);background:#7d7d7d;opacity:.5;transform:rotate(-35deg)}
-  .b1{width:34vw;height:60vh;left:20vw;top:12vh}.b2{width:30vw;height:66vh;left:44vw;top:6vh}
-  .grain{position:fixed;inset:0;opacity:.18;mix-blend-mode:overlay;pointer-events:none;
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
-  .top{position:fixed;inset:16px 16px auto 16px;display:flex;justify-content:space-between}
-  .pill{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;font-size:12px;color:#111;background:#fff}
-  .green{background:#c4f5a3}
-  form{position:relative;width:min(320px,86vw);display:flex;flex-direction:column;gap:10px}
-  h1{margin:0 0 18px;font-size:clamp(56px,9vw,120px);font-weight:500;line-height:.9;letter-spacing:-.03em;text-align:center}
-  label{font-size:12px;opacity:.75}
-  input{height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.25);border-radius:10px;
-    background:rgba(255,255,255,.1);color:#fff;font:16px inherit;outline:none;
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-  input:focus{border-color:#c4f5a3}
-  button{height:44px;border:0;border-radius:999px;background:#fff;color:#111;font:inherit;font-size:14px;cursor:pointer}
-  button:hover{background:#c4f5a3}
-  .err{margin:0;color:#ffb3b3;font-size:12px}
+  body{display:grid;place-items:center;background:#fff;color:#111;
+    font:13px/1.3 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  form{width:min(240px,80vw);display:flex;flex-direction:column;gap:6px}
+  label{font-size:11px;color:#8a8a8a}
+  input{height:34px;padding:0 10px;border:1px solid #e3e3e3;border-radius:3px;background:#fff;color:#111;font-size:16px;outline:none}
+  input:focus{border-color:#b5b5b5}
+  button{height:34px;margin-top:2px;border:1px solid #e3e3e3;border-radius:3px;background:#fff;color:#111;font:inherit;cursor:pointer}
+  button:hover{background:#f5f5f5}
+  .err{margin:0;font-size:11px;color:#c33}
 </style>
 </head>
 <body>
-  <div class="blob b1"></div><div class="blob b2"></div><div class="grain"></div>
-  <div class="top"><span class="pill green">Juan Rodo Fidalgo</span><span class="pill">Senior Graphic &amp; Motion</span></div>
   <form method="post" action="/__auth">
-    <h1>Hola!</h1>
     <label for="pw">Password</label>
     <input id="pw" name="password" type="password" autocomplete="current-password" autofocus required />
-    ${error ? '<p class="err">That password is not right. Try again.</p>' : ''}
+    ${error ? '<p class="err">Wrong password</p>' : ''}
     <button type="submit">Enter</button>
   </form>
 </body>
