@@ -33,3 +33,13 @@ To add a project, create its folder in `public/media/`, add an entry in `src/pro
 3. Vercel detects Vite. Build command `npm run build`, output `dist`. Click **Deploy**.
 
 Every push to `main` publishes a new version automatically.
+
+## Password
+
+The whole site can sit behind a password page (`proxy.js` + `vercel.json`).
+
+- Turn it on: in Vercel → project → **Settings → Environment Variables**, add `SITE_PASSWORD` with your password (all environments), then redeploy.
+- Change it: edit the variable and redeploy. Visitors who had the old one are asked again.
+- Turn it off: delete the variable and redeploy.
+
+Visitors stay signed in for 30 days on that browser.
