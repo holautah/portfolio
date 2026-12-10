@@ -1,5 +1,4 @@
-import '@fontsource-variable/host-grotesk';
-import '@fontsource/jetbrains-mono/400.css';
+import './fonts.css';
 import './style.css';
 import { projects } from './projects.js';
 import { site } from './site.js';
@@ -83,7 +82,7 @@ function homeView() {
         <div class="typebar__group">
           <span class="pill pill--green">Variable</span>
           <label class="pill pill--white slider">Weight
-            <input type="range" min="200" max="800" value="300" data-axis="weight" />
+            <input type="range" min="100" max="900" step="100" value="300" data-axis="weight" />
             <output>300</output></label>
         </div>
         <div class="typebar__group">

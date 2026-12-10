@@ -1,0 +1,10 @@
+/* Fuentes propias de Juan (Aeonik, Aeonik Mono). Archivos en public/fonts/ */
+@font-face { font-family: 'Aeonik'; src: url('/fonts/Aeonik-Air.woff2') format('woff2'); font-weight: 100; font-display: swap; }
+@font-face { font-family: 'Aeonik'; src: url('/fonts/Aeonik-Thin.woff2') format('woff2'); font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Aeonik'; src: url('/fonts/Aeonik-Light.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Aeonik'; src: url('/fonts/Aeonik-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Aeonik'; src: url('/fonts/Aeonik-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Aeonik'; src: url('/fonts/Aeonik-Bold.woff2') format('woff2'); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: 'Aeonik'; src: url('/fonts/Aeonik-Black.woff2') format('woff2'); font-weight: 800 900; font-display: swap; }
+@font-face { font-family: 'Aeonik Mono'; src: url('/fonts/AeonikMono-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
