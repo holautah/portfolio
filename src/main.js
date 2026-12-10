@@ -67,11 +67,12 @@ function homeView() {
 
   <main class="home">
     <section id="hola" class="hero" data-section>
-      <div class="blobs"><i></i><i></i><i></i></div>
-      <div class="grain"></div>
-      <h1 class="hero__title">Hi<br>Hola!</h1>
-      <p class="hero__meta">${esc(site.location)}<br>${esc(site.date)}</p>
-      <a class="hero__down" href="#intro" aria-label="Scroll down">↓</a>
+      <div class="hero__stage">
+        <img class="hero__art" src="/media/hero/hero.webp" alt="" width="1920" height="1083" fetchpriority="high" />
+      </div>
+      <h1 class="hero__title">Hi Hola! Hej</h1>
+      <p class="hero__name"><b>Juan</b> Rodo <b>Fidalgo</b></p>
+      <p class="hero__role">Senior <b>Graphic</b> &amp; <b>Motion</b></p>
     </section>
 
     <section id="intro" class="manifesto" data-section>
@@ -160,7 +161,6 @@ function projectView(slug) {
   const i = live.findIndex((p) => p.slug === slug);
   if (i < 0) return indexView();
   const p = live[i];
-  const prev = live[(i - 1 + live.length) % live.length];
   const next = live[(i + 1) % live.length];
   return `
   <div class="page page--project" style="--tint:${p.color}">
@@ -183,10 +183,6 @@ function projectView(slug) {
         <h2>Project Information</h2>
         ${p.info.map((t) => `<p>${esc(t)}</p>`).join('')}
       </section>
-      <nav class="project__pager">
-        <a href="#/work/${prev.slug}"><span>Previous</span>${esc(prev.title)}</a>
-        <a href="#/work/${next.slug}"><span>Next</span>${esc(next.title)}</a>
-      </nav>
     </div>
   </div>`;
 }
@@ -218,10 +214,6 @@ function bindHome() {
       document.getElementById(l.dataset.nav).scrollIntoView({ behavior: 'smooth' });
     })
   );
-  document.querySelector('.hero__down')?.addEventListener('click', (e) => {
-    e.preventDefault();
-    document.getElementById('intro').scrollIntoView({ behavior: 'smooth' });
-  });
 
   // type tool bar drives the manifesto
   const target = document.querySelector('[data-type-target]');
